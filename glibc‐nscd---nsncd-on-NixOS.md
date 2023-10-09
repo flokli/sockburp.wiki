@@ -80,7 +80,7 @@ in
   systemd.services.sockburp = {
     wantedBy = [ "multi-user.target" ];
     serviceConfig = {
-      ExecStart = "${sockburp}/bin/sockburp --log-level=debug --first-remote-address=/run/nsncd/socket --second-remote-address=/run/nscd-glibc/socket /run/nscd/socket --pcap-path=%S/sockburp-nscd/diff.pcap";
+      ExecStart = "${sockburp}/bin/sockburp --log-level=debug --first-remote-address=/run/nsncd/socket --second-remote-address=/run/nscd-glibc/socket --pcap-path=%S/sockburp-nscd/diff.pcap /run/nscd/socket";
       Restart = "on-failure";
       RestartSec = "1";
       Type = "simple";
